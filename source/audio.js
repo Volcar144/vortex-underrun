@@ -1,4 +1,4 @@
-var audio_ctx = new (window.webkitAudioContext||window.AudioContext)(),
+var audio_ctx,
 	audio_sfx_shoot,
 	audio_sfx_hit,
 	audio_sfx_hurt,
@@ -7,10 +7,13 @@ var audio_ctx = new (window.webkitAudioContext||window.AudioContext)(),
 	audio_sfx_terminal,
 	audio_sfx_explode;
 
-function audio_init(callback) {
+function audio_init() {
+	var AudioContext = window.AudioContext || window.webkitAudioContext;
+	if (!AudioContext) return;
+	audio_ctx = new AudioContext();
+	audio_ctx.resume().catch(function() { /* The game also runs without audio. */ });
 	sonantxr_generate_song(audio_ctx, music_dark_meat_beat, function(buffer){
 		audio_play(buffer, true);
-		callback();
 	});
 	sonantxr_generate_sound(audio_ctx, sound_shoot, 140, function(buffer){
 		audio_sfx_shoot = buffer;
@@ -36,6 +39,7 @@ function audio_init(callback) {
 };
 
 function audio_play(buffer, loop) {
+	if (!audio_ctx || !buffer) return;
 	var source = audio_ctx.createBufferSource();
 	source.buffer = buffer;
 	source.loop = loop;

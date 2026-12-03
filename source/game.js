@@ -162,19 +162,24 @@ _document.onkeyup = function(ev) {
 }
 
 _document.onmousemove = function(ev) {
-	mouse_x = (ev.clientX / c.clientWidth) * c.width;
-	mouse_y = (ev.clientY / c.clientHeight) * c.height;
+	var bounds = c.getBoundingClientRect();
+	mouse_x = ((ev.clientX - bounds.left) / bounds.width) * c.width;
+	mouse_y = ((ev.clientY - bounds.top) / bounds.height) * c.height;
 }
 
-_document.onmousedown = function(ev) {
+c.onmousedown = function(ev) {
+	if (ev.button !== 0) return;
 	keys[key_shoot] = 1;
 	preventDefault(ev);
 }
 
 _document.onmouseup = function(ev) {
-	keys[key_shoot] = 0;
-	preventDefault(ev);
+	if (ev.button === 0) keys[key_shoot] = 0;
 }
+
+window.addEventListener('blur', function() {
+	for (var key in keys) keys[key] = 0;
+});
 
 function game_tick() {
 	var time_now = performance.now();

@@ -2,18 +2,30 @@
 <html>
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>UNDERRUN</title>
 	<style>
-		div:last-child {color: #e90;}
+		body {margin: 0; background: #000; color: #fc8; font-family: monospace;}
+		#screen {position: absolute; inset: 50% auto auto 50%; width: min(100vw, 177.78vh); transform: translate(-50%, -50%);}
+		#a div:last-child {color: #e90;}
 		b{animation: r 1s infinite;}
 		@keyframes r {50%{opacity:0;}}
-		#c{width:100%;image-rendering:optimizeSpeed;image-rendering:pixelated;cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHAQMAAAD+nMWQAAAABGdBTUEAALGPC/xhBQAAAAZQTFRFAAAA////pdmf3QAAAAF0Uk5TAEDm2GYAAAATSURBVAjXYxBgEGBgYDgGxEAWAAc4AQebSvKuAAAAAElFTkSuQmCC),auto;}
-		#a{font-weight:bold;color:#c80;position:absolute;top:4vw;left:2vw;font-size:1.6vw;overflow:hidden;white-space: nowrap;width:94%;text-shadow: 0 0 7px #f70;transition:opacity 1s;}
+		#c{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair;}
+		#a{pointer-events:none;font-weight:bold;color:#c80;position:absolute;top:7%;left:3%;font-size:min(1.6vw,2.8vh);overflow:hidden;white-space:nowrap;width:94%;text-shadow:0 0 7px #f70;transition:opacity 1s;}
+		#launch {position:absolute; bottom:5%; left:3%; max-width:90%; background:#151109; padding:0.8rem;}
+		#deploy {background:#fc8; color:#151109; border:0; padding:0.45rem 1rem; font:inherit; font-weight:bold; cursor:pointer;}
+		#launch p {margin:0.65rem 0 0;}
 	</style>
 </head>
-<body style="margin:0;background:#000">
-	<canvas id="c" width=320 height=180></canvas>
-	<code id="a"></code>
+<body>
+	<main id="screen" aria-label="UNDERRUN">
+		<canvas id="c" width="320" height="180"></canvas>
+		<code id="a" aria-hidden="true"></code>
+		<div id="launch">
+			<button id="deploy" type="button">Deploy</button>
+			<p id="controls">WASD or arrow keys to move. Mouse to aim and shoot.</p>
+		</div>
+	</main>
 	<script type="text/javascript" src="source/game.js"></script>
 	<script type="text/javascript" src="source/random.js"></script>
 	<script type="text/javascript" src="source/renderer.js"></script>

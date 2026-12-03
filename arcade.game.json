@@ -1,0 +1,24 @@
+{
+  "slug": "underrun",
+  "title": "UNDERRUN",
+  "summary": "Explore a dark science-fiction facility, fight spiders and sentries, and bring its offline systems back online.",
+  "genres": ["Action", "Shooter", "Arcade"],
+  "tags": ["Single player", "Sci-fi", "Retro"],
+  "input": "Keyboard and mouse",
+  "releaseDate": "2026-12-03",
+  "buildDir": "web-export",
+  "entry": "index.html",
+  "mediaDir": "arcade-art",
+  "cover": "cover.png",
+  "coverAlt": "Pixel-art corridors in UNDERRUN's dark science-fiction facility",
+  "controls": [
+    ["Move", "WASD or arrow keys"],
+    ["Aim", "Move the mouse"],
+    ["Shoot", "Left click"]
+  ],
+  "launchTest": {
+    "ready": "#deploy:enabled",
+    "start": "#deploy",
+    "started": "#c[data-arcade-ready]"
+  }
+}
